@@ -1,0 +1,78 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/z-ai/glm-5.3",
+  "agents": {
+    "plan": {
+      "model": "openrouter/openai/gpt-6.2-sol"
+    },
+    "build": {
+      "model": "openrouter/z-ai/glm-5.3"
+    },
+    "title": {
+      "model": "openrouter/z-ai/glm-5.3-flash"
+    }
+  },
+  "providers": {
+    "openrouter": {
+      "settings": {
+        "apiKey": "{file:~/.secrets/openrouter-key}",
+        "provider": {
+          "zdr": true,
+          "data_collection": "deny"
+        }
+      },
+      "models": {
+        "z-ai/glm-5.3": {
+          "settings": {
+            "reasoning": { "effort": "low" },
+            "provider": { "sort": "throughput" }
+          }
+        },
+        "z-ai/glm-5.3-flash": {
+          "settings": {
+            "provider": { "sort": "throughput" }
+          }
+        },
+        "amazon/ergo-1.0": {
+          "settings": {
+            "provider": {
+              "only": ["pareto", "amazon-bedrock"],
+              "order": ["pareto", "amazon-bedrock"],
+              "allow_fallbacks": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*id_rsa*", "effect": "deny" },
+    { "action": "read", "resource": "*id_ed25519*", "effect": "deny" },
+    { "action": "read", "resource": "*.jks", "effect": "deny" },
+    { "action": "read", "resource": "*.p12", "effect": "deny" },
+    { "action": "read", "resource": "*.kube/config", "effect": "deny" },
+    { "action": "read", "resource": "~/.secrets/*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log*", "effect": "allow" },
+    { "action": "shell", "resource": "ls*", "effect": "allow" },
+    { "action": "shell", "resource": "rg*", "effect": "allow" },
+    { "action": "shell", "resource": "grep*", "effect": "allow" },
+    { "action": "shell", "resource": "find*", "effect": "allow" },
+    { "action": "shell", "resource": "cat*", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf*", "effect": "ask" },
+    { "action": "shell", "resource": "terraform apply*", "effect": "ask" },
+    { "action": "shell", "resource": "terraform destroy*", "effect": "ask" },
+    { "action": "shell", "resource": "kubectl apply*", "effect": "ask" },
+    { "action": "shell", "resource": "kubectl delete*", "effect": "ask" }
+  ]
+}
