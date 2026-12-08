@@ -36,8 +36,8 @@
         "amazon/ergo-1.0": {
           "settings": {
             "provider": {
-              "only": ["pareto", "amazon-bedrock"],
-              "order": ["pareto", "amazon-bedrock"],
+              "only": ["pareto-inference/mxfp4", "amazon-bedrock/global"],
+              "order": ["pareto-inference/mxfp4", "amazon-bedrock/global"],
               "allow_fallbacks": false
             }
           }
